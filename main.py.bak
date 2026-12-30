@@ -1,0 +1,1345 @@
+# -*- coding: utf-8 -*-
+"""AlphaTrader PY — торговый терминал (Python/PySide6), всё в одном файле.
+
+Запуск:    python main.py
+Токен:     файл .env рядом с main.py (TINVEST_TOKEN=...)
+DEMO-счёт: wallet.json рядом с main.py, стартовый баланс 1 000 000 руб.
+Сброс счёта: кнопка "Сброс" в тулбаре.
+"""
+import json
+import os
+import sys
+import traceback
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except Exception:
+    pass
+
+import requests
+
+# ============================ ЧИСТАЯ ЛОГИКА (без Qt) ============================
+
+BASE_URL = "https://invest-public-api.tinkoff.ru/rest"
+
+INTERVALS = {
+    "M1": "CANDLE_INTERVAL_1_MIN",
+    "M5": "CANDLE_INTERVAL_5_MIN",
+    "M15": "CANDLE_INTERVAL_15_MIN",
+    "H1": "CANDLE_INTERVAL_HOUR",
+    "D1": "CANDLE_INTERVAL_DAY",
+}
+TF_LIST = ["M1", "M5", "M15", "H1", "D1"]
+TF_MINUTES = {"M1": 120, "M5": 600, "M15": 1440, "H1": 7200, "D1": 86400}
+START_CASH = 1_000_000.0
+
+DARK_BG = "#131722"
+PANEL_BG = "#1c2030"
+BORDER = "#2a2e39"
+TEXT = "#d1d4dc"
+ACCENT = "#2962ff"
+BUY = "#26a69a"
+SELL = "#ef5350"
+
+
+def load_env(paths):
+    """Ищет и читает .env. Возвращает dict ключ=значение."""
+    for p in paths:
+        if os.path.isfile(p):
+            env = {}
+            try:
+                with open(p, "r", encoding="utf-8-sig") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line or line.startswith("#") or "=" not in line:
+                            continue
+                        k, v = line.split("=", 1)
+                        k = k.strip()
+                        v = v.strip().strip(chr(34)).strip(chr(39))
+                        if k and v:
+                            env[k] = v
+            except OSError:
+                continue
+            if env:
+                return env
+    return {}
+
+
+def token_from_env(paths):
+    env = load_env(paths)
+    if "TINVEST_TOKEN" in env:
+        return env["TINVEST_TOKEN"]
+    for p in paths:
+        tok_file = os.path.join(os.path.dirname(p), "token.txt")
+        if os.path.isfile(tok_file):
+            try:
+                with open(tok_file, "r", encoding="utf-8") as f:
+                    tok = f.read().strip()
+                if tok:
+                    return tok
+            except OSError:
+                pass
+    return None
+
+
+def q2f(q):
+    """Кванты T-Invest (units + nano) -> float."""
+    if q is None:
+        return 0.0
+    if isinstance(q, (int, float)):
+        return float(q)
+    try:
+        units = float(q.get("units", 0) or 0)
+        nano = float(q.get("nano", 0) or 0)
+        return units + nano / 1e9
+    except (TypeError, ValueError):
+        return 0.0
+
+
+class ApiError(Exception):
+    pass
+
+
+class TInvestClient:
+    """Синхронный REST-клиент T-Invest. Вызывается из фоновых потоков."""
+
+    def __init__(self, token, timeout=15):
+        self.token = token
+        self.timeout = timeout
+        self.s = requests.Session()
+        self.s.headers.update({
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        })
+
+    def post(self, path, body=None):
+        url = BASE_URL + path
+        r = self.s.post(url, data=json.dumps(body or {}), timeout=self.timeout)
+        if r.status_code >= 400:
+            raise ApiError("HTTP %s: %s" % (r.status_code, r.text[:300]))
+        if not r.text:
+            return {}
+        return r.json()
+
+    def get_accounts(self):
+        d = self.post("/tinkoff.public.invest.api.contract.v1.UsersService/GetAccounts")
+        return [a["id"] for a in d.get("accounts", [])]
+
+    def find_instrument(self, query):
+        d = self.post(
+            "/tinkoff.public.invest.api.contract.v1.InstrumentsService/FindInstrument",
+            {"query": query},
+        )
+        return [self._norm(i, "share") for i in d.get("instruments", [])]
+
+    def shares_list(self):
+        d = self.post(
+            "/tinkoff.public.invest.api.contract.v1.InstrumentsService/Shares",
+            {"instrumentStatus": "INSTRUMENT_STATUS_BASE"},
+        )
+        return [self._norm(i, "share") for i in d.get("instruments", [])]
+
+    def etfs_list(self):
+        d = self.post(
+            "/tinkoff.public.invest.api.contract.v1.InstrumentsService/Etfs",
+            {"instrumentStatus": "INSTRUMENT_STATUS_BASE"},
+        )
+        return [self._norm(i, "etf") for i in d.get("instruments", [])]
+
+    def futures_list(self):
+        d = self.post(
+            "/tinkoff.public.invest.api.contract.v1.InstrumentsService/Futures",
+            {"instrumentStatus": "INSTRUMENT_STATUS_BASE"},
+        )
+        return [self._norm(i, "future") for i in d.get("instruments", [])]
+
+    @staticmethod
+    def _norm(i, ttype):
+        return {
+            "ticker": i.get("ticker", ""),
+            "figi": i.get("figi", ""),
+            "class_code": i.get("classCode", ""),
+            "name": i.get("name", ""),
+            "instrument_type": ttype,
+            "lot": int(i.get("lot", 1) or 1),
+        }
+
+    def instruments(self):
+        out = {"share": [], "etf": [], "future": []}
+        for key, fn in (("share", self.shares_list), ("etf", self.etfs_list),
+                        ("future", self.futures_list)):
+            try:
+                out[key] = fn()
+            except ApiError as e:
+                print(key, "err:", e)
+        return out
+
+    def get_candles(self, figi, interval="M1", minutes=120):
+        iv = INTERVALS.get(interval, "CANDLE_INTERVAL_1_MIN")
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        from_dt = now - timedelta(minutes=minutes)
+        d = self.post(
+            "/tinkoff.public.invest.api.contract.v1.MarketDataService/GetCandles",
+            {
+                "figi": figi,
+                "interval": iv,
+                "from": from_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            },
+        )
+        out = []
+        for c in d.get("candles", []):
+            ts = c.get("time", "")
+            try:
+                t = datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()
+            except ValueError:
+                t = 0
+            out.append({
+                "t": t,
+                "o": q2f(c.get("open")),
+                "h": q2f(c.get("high")),
+                "l": q2f(c.get("low")),
+                "c": q2f(c.get("close")),
+                "v": int(c.get("volume", 0) or 0),
+            })
+        out.sort(key=lambda x: x["t"])
+        return out
+
+    def last_prices(self, figis):
+        d = self.post(
+            "/tinkoff.public.invest.api.contract.v1.MarketDataService/GetLastPrice",
+            {"figi": list(figis)},
+        )
+        return {x["figi"]: q2f(x.get("price"))
+                for x in d.get("lastPrices", []) if x.get("figi")}
+
+    def post_market_order(self, account_id, figi, lots, direction):
+        body = {
+            "accountId": account_id,
+            "figi": figi,
+            "quantity": int(lots),
+            "direction": direction,
+            "orderType": "ORDER_TYPE_MARKET",
+        }
+        return self.post(
+            "/tinkoff.public.invest.api.contract.v1.OrdersService/PostOrder", body
+        )
+
+
+# ---------- индикаторы ----------
+
+def sma(values, n):
+    out = [None] * len(values)
+    if n <= 0:
+        return out
+    s = 0.0
+    for i, v in enumerate(values):
+        s += v
+        if i >= n:
+            s -= values[i - n]
+        if i >= n - 1:
+            out[i] = s / n
+    return out
+
+
+def ema(values, n):
+    out = [None] * len(values)
+    if not values or n <= 0:
+        return out
+    if len(values) < n:
+        return out
+    e = sum(values[:n]) / n
+    out[n - 1] = e
+    k = 2.0 / (n + 1)
+    for i in range(n, len(values)):
+        e = values[i] * k + e * (1 - k)
+        out[i] = e
+    return out
+
+
+def bollinger(values, n=20, k=2.0):
+    mid = sma(values, n)
+    up = [None] * len(values)
+    low = [None] * len(values)
+    for i in range(len(values)):
+        if mid[i] is None:
+            continue
+        window = values[i - n + 1:i + 1]
+        m = mid[i]
+        sd = (sum((x - m) ** 2 for x in window) / len(window)) ** 0.5
+        up[i] = m + k * sd
+        low[i] = m - k * sd
+    return mid, up, low
+
+
+def rsi(values, n=14):
+    out = [None] * len(values)
+    if len(values) < n + 1:
+        return out
+    gains = 0.0
+    losses = 0.0
+    for i in range(1, n + 1):
+        d = values[i] - values[i - 1]
+        if d >= 0:
+            gains += d
+        else:
+            losses -= d
+    ag, al = gains / n, losses / n
+    out[n] = 100.0 if al == 0 else 100.0 - 100.0 / (1.0 + ag / al)
+    for i in range(n + 1, len(values)):
+        d = values[i] - values[i - 1]
+        g = d if d > 0 else 0.0
+        l = -d if d < 0 else 0.0
+        ag = (ag * (n - 1) + g) / n
+        al = (al * (n - 1) + l) / n
+        out[i] = 100.0 if al == 0 else 100.0 - 100.0 / (1.0 + ag / al)
+    return out
+
+
+# ---------- виртуальный счёт ----------
+
+class Wallet:
+    """Виртуальный счёт DEMO: старт 1 000 000 руб., сохраняется в wallet.json."""
+
+    def __init__(self, path):
+        self.path = path
+        self.cash = START_CASH
+        self.realized = 0.0
+        self.load()
+
+    def load(self):
+        try:
+            with open(self.path, "r", encoding="utf-8") as f:
+                d = json.load(f)
+            self.cash = float(d.get("cash", START_CASH))
+            self.realized = float(d.get("realized", 0.0))
+        except Exception:
+            pass
+
+    def save(self):
+        try:
+            with open(self.path, "w", encoding="utf-8") as f:
+                json.dump({"cash": self.cash, "realized": self.realized}, f)
+        except Exception:
+            pass
+
+    def spend(self, amount):
+        if amount <= self.cash + 1e-6:
+            self.cash -= amount
+            self.save()
+            return True
+        return False
+
+    def receive(self, amount):
+        self.cash += amount
+        self.save()
+
+    def reset(self):
+        self.cash = START_CASH
+        self.realized = 0.0
+        self.save()
+
+
+# ---------- позиция и бумажный движок ----------
+
+class Position:
+    def __init__(self, symbol, figi, direction, lots, entry, lot_size,
+                 sl=None, tp=None, trail=0.0, trail_min=0.0):
+        self.symbol = symbol
+        self.figi = figi
+        self.direction = direction
+        self.lots = int(lots)
+        self.entry = float(entry)
+        self.last = float(entry)
+        self.lot_size = int(lot_size or 1)
+        self.sl = float(sl) if sl else None
+        self.tp = float(tp) if tp else None
+        self.trail_dist = float(trail or 0.0)
+        self.trail_min = float(trail_min or 0.0)
+        self.trail_peak = float(entry)
+
+    @property
+    def qty(self):
+        return self.lots * self.lot_size
+
+    def pnl(self):
+        d = 1.0 if self.direction == "LONG" else -1.0
+        return (self.last - self.entry) * self.qty * d
+
+    def profit_per_unit(self):
+        d = 1.0 if self.direction == "LONG" else -1.0
+        return (self.last - self.entry) * d
+
+    def trail_active(self):
+        if self.trail_dist <= 0:
+            return False
+        tmin = self.trail_min if self.trail_min > 0 else self.trail_dist
+        return self.profit_per_unit() >= tmin
+
+    def update_trail(self, price):
+        self.last = price
+        if not self.trail_active():
+            return
+        if self.direction == "LONG":
+            self.trail_peak = max(self.trail_peak, price)
+            new_sl = self.trail_peak - self.trail_dist
+            if self.sl is None or new_sl > self.sl:
+                self.sl = new_sl
+        else:
+            self.trail_peak = min(self.trail_peak, price)
+            new_sl = self.trail_peak + self.trail_dist
+            if self.sl is None or new_sl < self.sl:
+                self.sl = new_sl
+
+    def check_exit(self):
+        if self.direction == "LONG":
+            if self.sl is not None and self.last <= self.sl:
+                return "SL"
+            if self.tp is not None and self.last >= self.tp:
+                return "TP"
+        else:
+            if self.sl is not None and self.last >= self.sl:
+                return "SL"
+            if self.tp is not None and self.last <= self.tp:
+                return "TP"
+        return None
+
+
+# ============================ QT ============================
+
+from PySide6 import QtCore, QtGui, QtWidgets
+
+
+class AsyncApi(QtCore.QObject):
+    """Выполняет вызовы клиента в фоновом пуле, ответ возвращает в GUI-поток
+    через Qt-сигнал."""
+
+    _done = QtCore.Signal(object)
+
+    def __init__(self, client=None):
+        super().__init__()
+        self.client = client
+        self.pool = ThreadPoolExecutor(max_workers=4)
+        self._done.connect(self._dispatch)
+
+    def run(self, fn, on_ok, on_err, *args, **kwargs):
+        if self.client is None:
+            QtCore.QTimer.singleShot(0, lambda: self._safe(on_err, ApiError("нет токена")))
+            return
+
+        def job():
+            try:
+                res = fn(*args, **kwargs)
+                self._done.emit((on_ok, on_err, res))
+            except Exception as e:  # noqa
+                self._done.emit((on_ok, on_err, e))
+
+        self.pool.submit(job)
+
+    @staticmethod
+    def _safe(fn, *args):
+        try:
+            fn(*args)
+        except Exception:
+            traceback.print_exc()
+
+    def _dispatch(self, payload):
+        on_ok, on_err, res = payload
+        if isinstance(res, Exception):
+            self._safe(on_err, res)
+        else:
+            self._safe(on_ok, res)
+
+
+class TradingEngine(QtCore.QObject):
+    positionsChanged = QtCore.Signal()
+    positionClosed = QtCore.Signal(dict)
+    statusMessage = QtCore.Signal(str)
+
+    def __init__(self, wallet):
+        super().__init__()
+        self.wallet = wallet
+        self.positions = []
+        self.account_id = None
+        self.live = False
+
+    def open_position(self, symbol, figi, direction, lots, price, lot_size,
+                      sl=None, tp=None, trail=0.0, trail_min=0.0):
+        cost = lots * lot_size * price
+        if not self.wallet.spend(cost):
+            self.statusMessage.emit(
+                "Недостаточно средств: нужно %.2f, свободно %.2f" % (cost, self.wallet.cash))
+            return False
+        self.positions.append(Position(symbol, figi, direction, lots, price,
+                                       lot_size, sl, tp, trail, trail_min))
+        self.positionsChanged.emit()
+        tag = "LIVE" if self.live else "DEMO"
+        self.statusMessage.emit("%s: открыта %s %s x%d по %.2f (затраты %.2f руб.)" % (
+            tag, "LONG" if direction == "LONG" else "SHORT", symbol,
+            lots, price, cost))
+        return True
+
+    def close_position(self, row):
+        if 0 <= row < len(self.positions):
+            self._close(row, "вручную")
+
+    def _close(self, row, reason):
+        p = self.positions.pop(row)
+        self.wallet.receive(p.qty * p.last)
+        self.wallet.realized += p.pnl()
+        self.wallet.save()
+        self.positionClosed.emit({"symbol": p.symbol, "pnl": p.pnl(), "reason": reason})
+
+    def on_price(self, symbol, price):
+        changed = False
+        for i in reversed(range(len(self.positions))):
+            p = self.positions[i]
+            if p.symbol != symbol:
+                continue
+            p.update_trail(price)
+            reason = p.check_exit()
+            if reason:
+                self._close(i, reason)
+            changed = True
+        if changed:
+            self.positionsChanged.emit()
+
+
+# ---------- график ----------
+
+class ChartWidget(QtWidgets.QWidget):
+    """Свечи + объёмы + оверлеи (SMA/EMA/Bollinger) + панели (RSI) + уровни."""
+
+    def __init__(self):
+        super().__init__()
+        self.setMinimumSize(400, 300)
+        self.setMouseTracking(True)
+        self.candles = []
+        self.overlays = {}   # name -> (values, color)
+        self.panels = {}     # name -> (values, color, label)
+        self.levels = {}     # name -> (price, color, label)
+        self._mx = None
+        self._my = None
+        self.bar_w = 7.0
+
+    def set_candles(self, candles):
+        self.candles = candles
+        self.update()
+
+    def set_overlay(self, name, values, color):
+        self.overlays[name] = (values, color)
+        self.update()
+
+    def clear_overlay(self, name):
+        self.overlays.pop(name, None)
+        self.update()
+
+    def set_panel(self, name, values, color, label):
+        self.panels[name] = (values, color, label)
+        self.update()
+
+    def clear_panel(self, name):
+        self.panels.pop(name, None)
+        self.update()
+
+    def set_level(self, name, price, color, label):
+        if price is None:
+            self.levels.pop(name, None)
+        else:
+            self.levels[name] = (float(price), color, label)
+        self.update()
+
+    def leaveEvent(self, e):
+        self._mx = None
+        self._my = None
+        self.update()
+
+    def mouseMoveEvent(self, e):
+        self._mx = e.position().x()
+        self._my = e.position().y()
+        self.update()
+
+    def paintEvent(self, ev):
+        p = QtGui.QPainter(self)
+        p.fillRect(self.rect(), QtGui.QColor(DARK_BG))
+        p.setRenderHint(QtGui.QPainter.Antialiasing, False)
+        if not self.candles:
+            p.setPen(QtGui.QColor("#6a7385"))
+            p.drawText(self.rect(), QtCore.Qt.AlignCenter,
+                       "Нет данных — выберите инструмент")
+            return
+
+        axis_w = 64.0
+        left, right = 0.0, self.width() - axis_w
+        top, bottom_time = 8.0, 22.0
+        plot_w = right - left
+        if plot_w <= 20:
+            return
+
+        total_h = self.height() - top - bottom_time
+        has_rsi = bool(self.panels)
+        vol_h = total_h * 0.16
+        rsi_h = total_h * 0.18 if has_rsi else 0.0
+        main_h = total_h - vol_h - rsi_h - 8.0
+        main_rect = QtCore.QRectF(left, top, plot_w, max(50.0, main_h))
+        vol_rect = QtCore.QRectF(left, main_rect.bottom() + 4.0, plot_w, max(20.0, vol_h))
+        rsi_rect = None
+        if has_rsi:
+            rsi_rect = QtCore.QRectF(left, vol_rect.bottom() + 4.0, plot_w, max(20.0, rsi_h))
+
+        n_vis = max(10, int(plot_w / self.bar_w))
+        vis = self.candles[-n_vis:]
+        n = len(vis)
+        i0 = len(self.candles) - n
+
+        lo = min(c["l"] for c in vis)
+        hi = max(c["h"] for c in vis)
+        for _, (vals, _c) in self.overlays.items():
+            for j in range(i0, len(self.candles)):
+                if j < len(vals) and vals[j] is not None:
+                    lo = min(lo, vals[j])
+                    hi = max(hi, vals[j])
+        if hi - lo < 1e-9:
+            hi = lo + 1e-9
+        pad = (hi - lo) * 0.06
+        lo -= pad
+        hi += pad
+
+        def y_price(pr):
+            f = (pr - lo) / (hi - lo)
+            return main_rect.bottom() - f * main_rect.height()
+
+        def x_idx(j):
+            return left + (j - i0) * self.bar_w + self.bar_w / 2.0
+
+        # сетка и ось цены
+        for k in range(6):
+            yy = main_rect.top() + main_rect.height() * k / 5.0
+            p.setPen(QtGui.QPen(QtGui.QColor(BORDER), 1))
+            p.drawLine(QtCore.QPointF(left, yy), QtCore.QPointF(right, yy))
+            p.setPen(QtGui.QColor(TEXT))
+            pr = hi - (hi - lo) * k / 5.0
+            p.drawText(QtCore.QRectF(right + 2, yy - 8, axis_w - 4, 16),
+                       QtCore.Qt.AlignVCenter | QtCore.Qt.AlignLeft, "%.2f" % pr)
+
+        # свечи
+        body_w = max(1.0, self.bar_w * 0.62)
+        pen_up = QtGui.QPen(QtGui.QColor(BUY), 1)
+        pen_dn = QtGui.QPen(QtGui.QColor(SELL), 1)
+        for j in range(i0, len(self.candles)):
+            c = self.candles[j]
+            up = c["c"] >= c["o"]
+            pen = pen_up if up else pen_dn
+            p.setPen(pen)
+            xc = x_idx(j)
+            p.drawLine(QtCore.QPointF(xc, y_price(c["h"])),
+                       QtCore.QPointF(xc, y_price(c["l"])))
+            yo, yc = y_price(c["o"]), y_price(c["c"])
+            r = QtCore.QRectF(xc - body_w / 2, min(yo, yc), body_w, max(1.0, abs(yc - yo)))
+            if up:
+                p.fillRect(r, QtGui.QColor(BUY))
+            else:
+                p.fillRect(r, QtGui.QColor(SELL))
+
+        # оверлеи
+        for _, (vals, color) in self.overlays.items():
+            p.setPen(QtGui.QPen(QtGui.QColor(color), 1))
+            prev = None
+            for j in range(i0, len(self.candles)):
+                v = vals[j] if j < len(vals) else None
+                if v is None:
+                    prev = None
+                    continue
+                pt = QtCore.QPointF(x_idx(j), y_price(v))
+                if prev is not None:
+                    p.drawLine(prev, pt)
+                prev = pt
+
+        # объёмы
+        vmax = max((c["v"] for c in vis), default=1) or 1
+        for j in range(i0, len(self.candles)):
+            c = self.candles[j]
+            h = vol_rect.height() * c["v"] / vmax
+            r = QtCore.QRectF(x_idx(j) - body_w / 2, vol_rect.bottom() - h,
+                              body_w, max(1.0, h))
+            p.fillRect(r, QtGui.QColor(BUY if c["c"] >= c["o"] else SELL))
+        p.setPen(QtGui.QPen(QtGui.QColor(BORDER), 1))
+        p.drawLine(QtCore.QPointF(left, vol_rect.top()),
+                   QtCore.QPointF(right, vol_rect.top()))
+
+        # панели (RSI)
+        for _, (vals, color, label) in self.panels.items():
+            if rsi_rect is None:
+                continue
+            p.setPen(QtGui.QPen(QtGui.QColor(BORDER), 1))
+            p.drawLine(QtCore.QPointF(left, rsi_rect.top()),
+                       QtCore.QPointF(right, rsi_rect.top()))
+            for frac in (0.3, 0.7):
+                yy = rsi_rect.bottom() - rsi_rect.height() * frac
+                p.setPen(QtGui.QPen(QtGui.QColor(BORDER), 1, QtCore.Qt.DashLine))
+                p.drawLine(QtCore.QPointF(left, yy), QtCore.QPointF(right, yy))
+            vmin, vmax2 = 0.0, 100.0
+            p.setPen(QtGui.QPen(QtGui.QColor(color), 1))
+            prev = None
+            for j in range(i0, len(self.candles)):
+                v = vals[j] if j < len(vals) else None
+                if v is None:
+                    prev = None
+                    continue
+                vv = max(vmin, min(vmax2, v))
+                pt = QtCore.QPointF(x_idx(j),
+                                    rsi_rect.bottom() - (vv - vmin) / (vmax2 - vmin) * rsi_rect.height())
+                if prev is not None:
+                    p.drawLine(prev, pt)
+                prev = pt
+            p.setPen(QtGui.QColor(color))
+            p.drawText(QtCore.QRectF(left + 4, rsi_rect.top() + 2, 200, 16),
+                       QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter, label)
+
+        # уровни
+        for _, (price, color, label) in self.levels.items():
+            yy = y_price(price)
+            yy = max(main_rect.top(), min(main_rect.bottom(), yy))
+            p.setPen(QtGui.QPen(QtGui.QColor(color), 1, QtCore.Qt.DashLine))
+            p.drawLine(QtCore.QPointF(left, yy), QtCore.QPointF(right, yy))
+            if label:
+                p.setPen(QtGui.QColor(color))
+                p.drawText(QtCore.QRectF(left + 4, yy - 14, 140, 14),
+                           QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter, label)
+
+        # ось времени
+        p.setPen(QtGui.QColor("#8892a0"))
+        step = max(1, n // 8)
+        for k in range(0, n, step):
+            c = self.candles[i0 + k]
+            dt = datetime.fromtimestamp(c["t"])
+            txt = dt.strftime("%d.%m") if self.candles and (self.candles[-1]["t"] - c["t"]) > 86400 else dt.strftime("%H:%M")
+            p.drawText(QtCore.QRectF(x_idx(i0 + k) - 30, self.height() - bottom_time + 4, 60, 16),
+                       QtCore.Qt.AlignHCenter | QtCore.Qt.AlignTop, txt)
+
+        # перекрестье и подсказка
+        if self._mx is not None and self._my is not None and left <= self._mx <= right:
+            idx = i0 + int((self._mx - left) / self.bar_w)
+            idx = max(i0, min(len(self.candles) - 1, idx))
+            xc = x_idx(idx)
+            p.setPen(QtGui.QPen(QtGui.QColor("#8892a0"), 1, QtCore.Qt.DashLine))
+            p.drawLine(QtCore.QPointF(xc, top), QtCore.QPointF(xc, main_rect.bottom()))
+            if main_rect.top() <= self._my <= main_rect.bottom():
+                p.drawLine(QtCore.QPointF(left, self._my), QtCore.QPointF(right, self._my))
+                pr = lo + (main_rect.bottom() - self._my) / main_rect.height() * (hi - lo)
+                p.setPen(QtGui.QColor(ACCENT))
+                p.drawText(QtCore.QRectF(right + 2, self._my - 8, axis_w - 4, 16),
+                           QtCore.Qt.AlignVCenter | QtCore.Qt.AlignLeft, "%.2f" % pr)
+            c = self.candles[idx]
+            dt = datetime.fromtimestamp(c["t"]).strftime("%d.%m %H:%M")
+            info = "%s  O %.2f  H %.2f  L %.2f  C %.2f  V %d" % (
+                dt, c["o"], c["h"], c["l"], c["c"], c["v"])
+            p.setPen(QtGui.QColor(TEXT))
+            p.drawText(QtCore.QRectF(left + 6, top + 2, plot_w - 12, 16),
+                       QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter, info)
+
+
+# ---------- модель таблицы позиций ----------
+
+class PositionsModel(QtCore.QAbstractTableModel):
+    HEAD = ["Символ", "Напр.", "Лоты", "Вход", "Текущ.", "P&L",
+            "SL", "TP", "Трейлинг", ""]
+
+    def __init__(self, engine):
+        super().__init__()
+        self.engine = engine
+
+    def rowCount(self, parent=QtCore.QModelIndex()):
+        return len(self.engine.positions)
+
+    def columnCount(self, parent=QtCore.QModelIndex()):
+        return len(self.HEAD)
+
+    def headerData(self, s, o, r):
+        if r == QtCore.Qt.DisplayRole and o == QtCore.Qt.Horizontal:
+            return self.HEAD[s]
+        return None
+
+    def data(self, idx, role=QtCore.Qt.DisplayRole):
+        if not idx.isValid() or idx.row() >= len(self.engine.positions):
+            return None
+        p = self.engine.positions[idx.row()]
+        if role == QtCore.Qt.DisplayRole:
+            col = idx.column()
+            if col == 0:
+                return p.symbol
+            if col == 1:
+                return "LONG" if p.direction == "LONG" else "SHORT"
+            if col == 2:
+                return str(p.lots)
+            if col == 3:
+                return "%.2f" % p.entry
+            if col == 4:
+                return "%.2f" % p.last
+            if col == 5:
+                return "%+.2f" % p.pnl()
+            if col == 6:
+                return ("%.2f" % p.sl) if p.sl else "—"
+            if col == 7:
+                return ("%.2f" % p.tp) if p.tp else "—"
+            if col == 8:
+                if p.trail_dist > 0:
+                    return ("%.2f (акт.)" % p.trail_dist) if p.trail_active() else "%.2f" % p.trail_dist
+                return "—"
+        if role == QtCore.Qt.ForegroundRole and idx.column() == 5:
+            return QtGui.QColor(BUY) if p.pnl() >= 0 else QtGui.QColor(SELL)
+        if role == QtCore.Qt.ForegroundRole and idx.column() == 1:
+            return QtGui.QColor(BUY) if p.direction == "LONG" else QtGui.QColor(SELL)
+        return None
+
+    def flags(self, idx):
+        return QtCore.Qt.ItemIsEnabled | QtCore.Qt.ItemIsSelectable
+
+
+class CloseButton(QtWidgets.QToolButton):
+    def __init__(self, cb):
+        super().__init__("✕")
+        self.setToolTip("Закрыть позицию")
+        self.clicked.connect(cb)
+
+
+# ---------- главное окно ----------
+
+class MainWindow(QtWidgets.QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("AlphaTrader")
+        self.resize(1400, 820)
+        self.setStyleSheet(STYLE)
+
+        self.tf = "M1"
+        self.symbol = None
+        self.figi = None
+        self.lot_size = 1
+        self.instruments = {"share": [], "etf": [], "future": []}
+        self.instruments_ready = False
+        self.live = False
+        self._last_price = {}
+        self._last_update = None
+        self._sma_on = True
+
+        here = os.path.dirname(os.path.abspath(__file__))
+        paths = [os.path.join(here, ".env"), os.path.join(here, "..", ".env")]
+        token = token_from_env(paths)
+        if token:
+            self.client = TInvestClient(token)
+            self.api = AsyncApi(self.client)
+        else:
+            self.client = None
+            self.api = AsyncApi(None)
+
+        self.wallet = Wallet(os.path.join(here, "wallet.json"))
+        self.engine = TradingEngine(self.wallet)
+        self.engine.positionsChanged.connect(self.refresh_positions)
+        self.engine.positionClosed.connect(self._pos_closed)
+        self.engine.statusMessage.connect(self.status_msg)
+
+        self._build_ui()
+        self._poll = QtCore.QTimer(self)
+        self._poll.timeout.connect(self._tick_prices)
+        self._candles_timer = QtCore.QTimer(self)
+        self._candles_timer.timeout.connect(self.load_candles)
+
+        if token:
+            self.status_msg("Токен найден, подключаюсь…")
+            self.api.run(self.client.get_accounts, self._accounts_ok, self._accounts_err)
+            self.api.run(self.client.instruments, self._instruments_ok, self._instruments_err)
+        else:
+            self.status_msg("Токен не найден — создайте .env. DEMO-режим.")
+
+    # ---------- интерфейс ----------
+    def _build_ui(self):
+        central = QtWidgets.QWidget()
+        self.setCentralWidget(central)
+        root = QtWidgets.QVBoxLayout(central)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
+
+        tb = QtWidgets.QToolBar()
+        tb.setMovable(False)
+        self.addToolBar(tb)
+        self.lbl_symbol = QtWidgets.QLabel("—")
+        f = self.lbl_symbol.font()
+        f.setBold(True)
+        f.setPointSize(11)
+        self.lbl_symbol.setFont(f)
+        tb.addWidget(self.lbl_symbol)
+        tb.addSeparator()
+        self.tf_btns = []
+        for tf in TF_LIST:
+            b = QtWidgets.QPushButton(tf)
+            b.setCheckable(True)
+            b.setChecked(tf == self.tf)
+            b.clicked.connect(lambda _=False, t=tf: self.switch_tf(t))
+            tb.addWidget(b)
+            self.tf_btns.append(b)
+        tb.addSeparator()
+        self.btn_sma = QtWidgets.QPushButton("SMA 14")
+        self.btn_sma.setCheckable(True)
+        self.btn_sma.setChecked(True)
+        self.btn_sma.clicked.connect(self._toggle_sma)
+        self.btn_ema = QtWidgets.QPushButton("EMA 20")
+        self.btn_ema.setCheckable(True)
+        self.btn_ema.clicked.connect(self._toggle_ema)
+        self.btn_boll = QtWidgets.QPushButton("Bollinger")
+        self.btn_boll.setCheckable(True)
+        self.btn_boll.clicked.connect(self._toggle_boll)
+        self.btn_rsi = QtWidgets.QPushButton("RSI")
+        self.btn_rsi.setCheckable(True)
+        self.btn_rsi.clicked.connect(self._toggle_rsi)
+        for b in (self.btn_sma, self.btn_ema, self.btn_boll, self.btn_rsi):
+            tb.addWidget(b)
+        tb.addSeparator()
+        self.btn_reset = QtWidgets.QPushButton("Сброс счёта")
+        self.btn_reset.setToolTip("Вернуть DEMO-баланс к 1 000 000 руб.")
+        self.btn_reset.clicked.connect(self._reset_wallet)
+        tb.addWidget(self.btn_reset)
+        self.mode_btn = QtWidgets.QPushButton("DEMO")
+        self.mode_btn.setToolTip("Переключить DEMO/LIVE (реальные сделки)")
+        self.mode_btn.clicked.connect(self.toggle_live)
+        tb.addWidget(self.mode_btn)
+
+        split = QtWidgets.QSplitter(QtCore.Qt.Horizontal)
+        root.addWidget(split, 1)
+
+        left = QtWidgets.QWidget()
+        lv = QtWidgets.QVBoxLayout(left)
+        lv.setContentsMargins(4, 4, 0, 4)
+        self.search = QtWidgets.QLineEdit()
+        self.search.setPlaceholderText("Поиск тикера…")
+        self.search.textChanged.connect(self._filter_market)
+        lv.addWidget(self.search)
+        self.mkt_tabs = QtWidgets.QTabWidget()
+        self.mkt_lists = {}
+        for key, title in (("share", "Акции"), ("etf", "Фонды"), ("future", "Фьючерсы")):
+            lw = QtWidgets.QListWidget()
+            lw.itemClicked.connect(self._pick_symbol)
+            self.mkt_tabs.addTab(lw, title)
+            self.mkt_lists[key] = lw
+        lv.addWidget(self.mkt_tabs, 1)
+        split.addWidget(left)
+
+        center = QtWidgets.QSplitter(QtCore.Qt.Vertical)
+        split.addWidget(center)
+        split.setSizes([220, 1180])
+
+        self.chart = ChartWidget()
+        center.addWidget(self.chart)
+
+        trade = QtWidgets.QWidget()
+        tv = QtWidgets.QVBoxLayout(trade)
+        tv.setContentsMargins(4, 4, 4, 4)
+        form_row = QtWidgets.QHBoxLayout()
+
+        def field(label, widget):
+            box = QtWidgets.QVBoxLayout()
+            box.addWidget(QtWidgets.QLabel(label))
+            box.addWidget(widget)
+            form_row.addLayout(box)
+
+        self.sp_lots = QtWidgets.QSpinBox()
+        self.sp_lots.setRange(1, 100000)
+        self.sp_lots.setValue(1)
+        field("Лоты", self.sp_lots)
+        self.sp_sl = QtWidgets.QDoubleSpinBox()
+        self.sp_sl.setRange(0, 1e9)
+        self.sp_sl.setDecimals(2)
+        self.sp_sl.setSpecialValueText("нет")
+        field("Stop-Loss", self.sp_sl)
+        self.sp_tp = QtWidgets.QDoubleSpinBox()
+        self.sp_tp.setRange(0, 1e9)
+        self.sp_tp.setDecimals(2)
+        self.sp_tp.setSpecialValueText("нет")
+        field("Take-Profit", self.sp_tp)
+        self.sp_trail = QtWidgets.QDoubleSpinBox()
+        self.sp_trail.setRange(0, 1e9)
+        self.sp_trail.setDecimals(2)
+        self.sp_trail.setToolTip("Дистанция трейлинг-стопа в цене")
+        field("Трейлинг", self.sp_trail)
+        self.sp_trail_min = QtWidgets.QDoubleSpinBox()
+        self.sp_trail_min.setRange(0, 1e9)
+        self.sp_trail_min.setDecimals(2)
+        self.sp_trail_min.setToolTip("Минимальная прибыль для активации трейлинга")
+        field("Акт. трейлинга", self.sp_trail_min)
+        form_row.addStretch(1)
+        self.btn_buy = QtWidgets.QPushButton("КУПИТЬ  (B)")
+        self.btn_buy.setStyleSheet(
+            "background:%s;color:#fff;font-weight:bold;padding:10px 28px;" % BUY)
+        self.btn_buy.clicked.connect(lambda: self.trade("LONG"))
+        self.btn_sell = QtWidgets.QPushButton("ПРОДАТЬ  (S)")
+        self.btn_sell.setStyleSheet(
+            "background:%s;color:#fff;font-weight:bold;padding:10px 28px;" % SELL)
+        self.btn_sell.clicked.connect(lambda: self.trade("SHORT"))
+        form_row.addWidget(self.btn_buy)
+        form_row.addWidget(self.btn_sell)
+        tv.addLayout(form_row)
+
+        self.pos_table = QtWidgets.QTableWidget()
+        self.pos_model = PositionsModel(self.engine)
+        self.pos_table.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
+        self.pos_table.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
+        tv.addWidget(self.pos_table, 1)
+        self.pos_table.verticalHeader().setVisible(False)
+        center.addWidget(trade)
+        center.setSizes([560, 240])
+
+        self.statusBar().showMessage("Инициализация…")
+
+    # ---------- загрузка ----------
+    def _accounts_ok(self, accs):
+        self.engine.account_id = accs[0] if accs else None
+        self.status_msg("Счёт подключён: %s" % (self.engine.account_id or "?"))
+
+    def _accounts_err(self, e):
+        self.status_msg("Счета не получены: %s" % e)
+
+    def _instruments_ok(self, data):
+        self.instruments = data
+        for key, lw in self.mkt_lists.items():
+            lw.clear()
+            for i in sorted(data.get(key, []), key=lambda x: x["ticker"]):
+                lw.addItem("%s — %s" % (i["ticker"], i["name"][:40]))
+        self.instruments_ready = True
+        self.status_msg("Инструменты загружены: акции %d, фонды %d, фьючерсы %d" % (
+            len(data["share"]), len(data["etf"]), len(data["future"])))
+        self._poll.start(2000)
+        self._candles_timer.start(20000)
+        if not self.symbol:
+            self._select_symbol("TMOS")
+
+    def _instruments_err(self, e):
+        self.status_msg("Список инструментов недоступен: %s" % e)
+
+    # ---------- выбор символа ----------
+    def _pick_symbol(self, item):
+        self._select_symbol(item.text().split(" — ")[0].strip())
+
+    def _select_symbol(self, ticker):
+        found = None
+        for lst in self.instruments.values():
+            for i in lst:
+                if i["ticker"] == ticker:
+                    found = i
+                    break
+            if found:
+                break
+        if not found:
+            if self.api.client:
+                self.api.run(self.client.find_instrument,
+                             lambda r, t=ticker: self._found_instrument(r, t),
+                             self._instruments_err, ticker)
+            return
+        self._apply_symbol(found)
+
+    def _found_instrument(self, res, ticker):
+        if res:
+            self._apply_symbol(res[0])
+        else:
+            self.status_msg("Инструмент %s не найден" % ticker)
+
+    def _apply_symbol(self, inst):
+        self.symbol = inst["ticker"]
+        self.figi = inst["figi"]
+        self.lot_size = inst.get("lot", 1)
+        self.lbl_symbol.setText("%s@" % self.symbol)
+        self.load_candles()
+
+    def _filter_market(self, text):
+        text = text.strip().lower()
+        for _, lw in self.mkt_lists.items():
+            for r in range(lw.count()):
+                it = lw.item(r)
+                it.setHidden(bool(text) and text not in it.text().lower())
+
+    # ---------- данные ----------
+    def switch_tf(self, tf):
+        self.tf = tf
+        for b in self.tf_btns:
+            b.setChecked(b.text() == tf)
+        self.load_candles()
+
+    def load_candles(self):
+        if not (self.figi and self.api.client):
+            return
+
+        def _ok(candles):
+            try:
+                self.chart.set_candles(candles)
+                self._apply_overlays(candles)
+            except Exception:
+                traceback.print_exc()
+                self.status_msg("Ошибка отрисовки графика (подробности в консоли)")
+
+        def _err(e):
+            self.status_msg("Свечи: %s" % e)
+
+        self.api.run(self.client.get_candles, _ok, _err,
+                     self.figi, self.tf, TF_MINUTES[self.tf])
+
+    def _apply_overlays(self, candles):
+        closes = [c["c"] for c in candles]
+        self.chart.clear_overlay("sma")
+        self.chart.clear_overlay("ema")
+        self.chart.clear_overlay("boll_up")
+        self.chart.clear_overlay("boll_low")
+        self.chart.clear_panel("rsi")
+        if self._sma_on:
+            self.chart.set_overlay("sma", sma(closes, 14), "#ffd54f")
+        if self.btn_ema.isChecked():
+            self.chart.set_overlay("ema", ema(closes, 20), "#40c4ff")
+        if self.btn_boll.isChecked():
+            _, up, low = bollinger(closes, 20, 2.0)
+            self.chart.set_overlay("boll_up", up, "#b39ddb")
+            self.chart.set_overlay("boll_low", low, "#b39ddb")
+        if self.btn_rsi.isChecked():
+            self.chart.set_panel("rsi", rsi(closes, 14), "#e040fb", "RSI 14")
+
+    def _toggle_sma(self):
+        self._sma_on = self.btn_sma.isChecked()
+        if not self._sma_on:
+            self.chart.clear_overlay("sma")
+        self._refresh_overlays()
+
+    def _toggle_ema(self):
+        if not self.btn_ema.isChecked():
+            self.chart.clear_overlay("ema")
+        self._refresh_overlays()
+
+    def _toggle_boll(self):
+        if not self.btn_boll.isChecked():
+            self.chart.clear_overlay("boll_up")
+            self.chart.clear_overlay("boll_low")
+        self._refresh_overlays()
+
+    def _toggle_rsi(self):
+        if not self.btn_rsi.isChecked():
+            self.chart.clear_panel("rsi")
+        self._refresh_overlays()
+
+    def _refresh_overlays(self):
+        if self.chart.candles:
+            self._apply_overlays(self.chart.candles)
+
+    # ---------- котировки ----------
+    def _tick_prices(self):
+        if not (self.api.client and self.instruments_ready):
+            return
+        figis = []
+        if self.figi:
+            figis.append(self.figi)
+        figis += [p.figi for p in self.engine.positions]
+
+        def _ok(prices):
+            try:
+                self._last_update = datetime.now().strftime("%H:%M:%S")
+                for figi, price in prices.items():
+                    sym = self._figi2symbol(figi)
+                    self._last_price[sym] = price
+                    self.engine.on_price(sym, price)
+                if self.figi and self.figi in prices:
+                    self.chart.set_level("last", prices[self.figi], ACCENT, "")
+                    for p in self.engine.positions:
+                        if p.symbol == self.symbol:
+                            self.chart.set_level("entry", p.entry, "#8892a0", "вход")
+                            self.chart.set_level("sl", p.sl, SELL, "SL")
+                            self.chart.set_level("tp", p.tp, BUY, "TP")
+                self.refresh_positions()
+            except Exception:
+                traceback.print_exc()
+                self.status_msg("Ошибка обновления котировок (подробности в консоли)")
+
+        def _err(e):
+            pass
+
+        if figis:
+            self.api.run(self.client.last_prices, _ok, _err, figis)
+
+    def _figi2symbol(self, figi):
+        for lst in self.instruments.values():
+            for i in lst:
+                if i["figi"] == figi:
+                    return i["ticker"]
+        return figi
+
+    # ---------- сделки ----------
+    def trade(self, direction):
+        if not self.symbol:
+            self.status_msg("Сначала выберите инструмент")
+            return
+        if self.live and not self.engine.account_id:
+            self.status_msg("LIVE недоступен: счёт не получен")
+            return
+        price = self._last_price.get(self.symbol)
+        if price is None:
+            self.status_msg("Нет текущей цены")
+            return
+        d = 1.0 if direction == "LONG" else -1.0
+        sl = self.sp_sl.value() or None
+        tp = self.sp_tp.value() or None
+        if sl is None:
+            sl = price * (1 - 0.01 * d)  # дефолт: 1% от входа
+        trail = self.sp_trail.value() or 0.0
+        trail_min = self.sp_trail_min.value() or trail
+
+        if self.live:
+            dir_api = "ORDER_DIRECTION_BUY" if direction == "LONG" else "ORDER_DIRECTION_SELL"
+            self.api.run(self.client.post_market_order,
+                         lambda r: self.status_msg("LIVE: ордер принят брокером"),
+                         lambda e: self.status_msg("LIVE: ордер отклонён: %s" % e),
+                         self.engine.account_id, self.figi, self.sp_lots.value(), dir_api)
+        self.engine.open_position(
+            self.symbol, self.figi, direction, self.sp_lots.value(), price,
+            self.lot_size, sl, tp, trail, trail_min)
+
+    def refresh_positions(self):
+        self.pos_table.setRowCount(len(self.engine.positions))
+        for r in range(len(self.engine.positions)):
+            for c in range(len(PositionsModel.HEAD) - 1):
+                item = self.pos_table.item(r, c)
+                if not item:
+                    item = QtWidgets.QTableWidgetItem()
+                    self.pos_table.setItem(r, c, item)
+                item.setText(str(self.pos_model.data(self.pos_model.index(r, c)) or ""))
+                fg = self.pos_model.data(self.pos_model.index(r, c), QtCore.Qt.ForegroundRole)
+                if fg:
+                    item.setForeground(fg)
+                item.setTextAlignment(QtCore.Qt.AlignCenter)
+            pos = self.engine.positions[r]
+            btn = CloseButton(lambda checked=False, pp=pos: self._close_pos(pp))
+            self.pos_table.removeCellWidget(r, 9)
+            self.pos_table.setCellWidget(r, 9, btn)
+        self.pos_table.resizeColumnsToContents()
+        self._update_status()
+
+    def _close_pos(self, pos):
+        try:
+            idx = self.engine.positions.index(pos)
+        except ValueError:
+            return
+        self.engine.close_position(idx)
+
+    def _pos_closed(self, info):
+        self.status_msg("Позиция %s закрыта (%s): P&L %+.2f" % (
+            info["symbol"], info["reason"], info["pnl"]))
+        QtCore.QTimer.singleShot(4000, self._update_status)
+
+    # ---------- счёт и статус ----------
+    def _reset_wallet(self):
+        ret = QtWidgets.QMessageBox.question(
+            self, "Сброс счёта",
+            "Вернуть виртуальный баланс к 1 000 000 руб.?\n"
+            "Открытые позиции будут закрыты по текущим ценам.",
+            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No)
+        if ret != QtWidgets.QMessageBox.Yes:
+            return
+        for i in reversed(range(len(self.engine.positions))):
+            self.engine._close(i, "сброс счёта")
+        self.wallet.reset()
+        self._update_status()
+        self.status_msg("Счёт сброшен: 1 000 000 руб.")
+
+    def _update_status(self, *_):
+        w = self.wallet
+        floating = sum(p.pnl() for p in self.engine.positions)
+        equity = w.cash + floating
+        price = self._last_price.get(self.symbol)
+        parts = [
+            "Капитал: %s руб." % format(round(equity, 2), ",.2f").replace(",", " "),
+            "Свободно: %s руб." % format(round(w.cash, 2), ",.2f").replace(",", " "),
+            "Реализ.: %+.2f" % w.realized,
+            "Плав.: %+.2f" % floating,
+            "Позиций: %d" % len(self.engine.positions),
+        ]
+        if price is not None and self.symbol:
+            parts.append("Цена %s: %.2f" % (self.symbol, price))
+        if self._last_update:
+            parts.append("обновлено %s" % self._last_update)
+        self.statusBar().showMessage("  •  ".join(parts))
+
+    def toggle_live(self):
+        if not self.live:
+            ret = QtWidgets.QMessageBox.warning(
+                self, "LIVE режим",
+                "Включить реальный режим? Ордера будут отправляться брокеру "
+                "реальными деньгами. Продолжить?",
+                QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No)
+            if ret != QtWidgets.QMessageBox.Yes:
+                return
+            self.live = True
+            self.engine.live = True
+            self.mode_btn.setText("● LIVE")
+            self.mode_btn.setStyleSheet("color:#fff;background:%s;font-weight:bold;" % SELL)
+            self.status_msg("LIVE режим: реальные ордера включены")
+        else:
+            self.live = False
+            self.engine.live = False
+            self.mode_btn.setText("DEMO")
+            self.mode_btn.setStyleSheet("")
+            self.status_msg("DEMO режим: сделки бумажные")
+
+    def status_msg(self, s):
+        self.statusBar().showMessage(s)
+
+    def keyPressEvent(self, ev):
+        if ev.key() == QtCore.Qt.Key_B:
+            self.trade("LONG")
+        elif ev.key() == QtCore.Qt.Key_S:
+            self.trade("SHORT")
+        super().keyPressEvent(ev)
+
+
+STYLE = """
+QWidget { background: %s; color: %s; font-size: 12px; }
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    background: %s; border: 1px solid %s; padding: 3px; color: %s;
+}
+QTabWidget::pane { border: 1px solid %s; }
+QTabBar::tab { background: %s; padding: 5px 14px; border: 1px solid %s; }
+QTabBar::tab:selected { background: %s; color: #ffffff; }
+QHeaderView::section { background: %s; border: none; padding: 4px; }
+QTableWidget { gridline-color: %s; }
+QPushButton { padding: 6px 14px; border: 1px solid %s; }
+QPushButton:hover { border-color: #555; }
+QStatusBar { border-top: 1px solid %s; }
+QToolBar { border-bottom: 1px solid %s; spacing: 4px; }
+QListWidget, QTableWidget { background: %s; }
+""" % (DARK_BG, TEXT, PANEL_BG, BORDER, TEXT, BORDER, PANEL_BG, BORDER,
+       PANEL_BG, PANEL_BG, BORDER, BORDER, BORDER, PANEL_BG)
+
+
+def _excepthook(etype, evalue, tb):
+    msg = "".join(traceback.format_exception(etype, evalue, tb))
+    traceback.print_exception(etype, evalue, tb)
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "crash.log"), "a", encoding="utf-8") as f:
+            f.write("\n[%s]\n%s" % (datetime.now().isoformat(), msg))
+    except Exception:
+        pass
+    try:
+        QtWidgets.QMessageBox.critical(None, "Ошибка AlphaTrader",
+                                       "Программа поймала ошибку:\n\n" + msg[-1500:])
+    except Exception:
+        pass
+
+
+def main():
+    sys.excepthook = _excepthook
+    app = QtWidgets.QApplication(sys.argv)
+    app.setStyle("Fusion")
+    win = MainWindow()
+    win.show()
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()

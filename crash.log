@@ -1,0 +1,2751 @@
+
+[2026-12-30T19:06:01.258758]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:06:16.629756]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:06:44.967954]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:06:56.120073]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:12.486052]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:14.883209]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:21.933101]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:24.254182]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:31.070070]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:33.296104]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:35.141193]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:36.845804]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:39.018884]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:40.620899]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:41.433848]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:42.765989]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:46.288591]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:47.985135]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:49.121615]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:50.860718]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:52.573654]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:54.125421]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:54.887427]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:56.484963]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:57.649773]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:07:59.262180]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:08:01.255784]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:08:03.838115]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\chart.py", line 209, in _mouse_moved
+    if not self.sceneBoundingRect().contains(pos):
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ChartWidget' object has no attribute 'sceneBoundingRect'
+
+[2026-12-30T19:12:20.076111]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:22.178220]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:22.216952]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:23.231161]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:23.272058]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:23.789501]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:23.853404]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:23.919087]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.197303]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.213745]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.231650]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.263394]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.284229]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.306465]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.330347]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.349509]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.365343]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.382607]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.453631]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.467316]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.482468]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.509344]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.589056]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.608263]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.631769]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.664861]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.690050]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.712697]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.732986]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.751550]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.770154]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.795062]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.815082]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.832277]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.848478]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.864594]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.881411]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.900113]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.921241]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.940356]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.960493]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:24.978689]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.002270]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.022554]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.041994]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.065494]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.081597]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.098436]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.115026]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.131452]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.148411]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.167508]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.188180]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.206162]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.227863]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.247779]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.267229]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.286407]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.306798]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.331544]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.348379]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.364741]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.381830]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.398519]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.415657]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.433516]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.457164]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.478075]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.497604]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.520620]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:25.540446]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:35.492468]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.193447]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.219482]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.241926]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.268329]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.288024]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.316764]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.338239]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.364382]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.385637]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.413737]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.434403]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.458489]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.482412]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.507393]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.530760]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.555233]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.581754]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.607919]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.631359]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.651399]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.679256]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.699003]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.724742]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.749047]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.774625]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.797834]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.822462]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.846288]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.866050]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.886876]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.913909]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.933207]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.953822]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.976791]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:36.996949]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.017783]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.097377]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.118598]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.141656]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.164528]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.184575]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.205155]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.230033]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.252102]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.279775]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.304635]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.330682]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.357422]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.381281]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.405940]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.430530]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.451344]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.471634]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.497965]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.518491]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.548161]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.576521]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.601926]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.626383]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.647755]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.672370]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.698313]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.724308]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.748262]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.767779]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.789099]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.814420]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.836227]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.862816]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.883850]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.905962]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.932289]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.958290]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:37.981561]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.001237]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.022916]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.046732]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.070047]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.095807]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.116039]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.185997]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.208044]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.234638]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.257412]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.321909]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.346246]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.366506]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.391029]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.413852]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.442407]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.465010]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.490282]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.513669]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.538831]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.563960]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.591885]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.615472]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.637730]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.663157]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.683784]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.705398]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.739933]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.765241]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.791231]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.814468]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.835239]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.857874]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.880722]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.911602]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:38.961576]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.035288]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.058614]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.085292]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.113506]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.132686]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.155806]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.181239]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.201533]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.223174]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.247483]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.272227]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.297882]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.322457]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.348800]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:39.375505]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:40.539238]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:45.032359]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:46.889457]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.288850]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.314081]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.342794]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.365147]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.388794]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.413426]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.434437]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.457098]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.479867]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.504913]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.531026]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.556179]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.580922]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.607834]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.636472]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.663693]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.682884]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.704952]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.778022]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.798809]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.824178]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.848580]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.876116]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.905086]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.926002]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.946167]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.969916]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:47.991163]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.013195]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.032555]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.050738]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.070927]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.089126]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.108532]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.129876]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.150618]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.172263]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.191669]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.213185]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.231606]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.252170]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.270729]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.289427]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.312759]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.332082]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.616690]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.633567]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.654783]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.673270]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.696656]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.713576]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.734303]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.754533]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.772838]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.799974]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.819121]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.839099]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.858466]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.879847]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.898901]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.919899]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.938973]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.961105]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:48.983083]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.002926]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.021886]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.041369]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.061983]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.083246]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.103259]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.123956]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.142250]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.163556]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:49.182640]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:50.424281]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:56.581678]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:56.608971]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:58.472457]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:58.524104]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:59.009598]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:59.032784]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:59.287502]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:59.304629]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:12:59.533432]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:00.513613]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:01.216408]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:01.234510]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:01.255146]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:01.275721]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:01.432857]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:01.473408]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:02.232318]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:02.258233]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:02.278204]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:02.296873]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:02.322208]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:04.528923]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:04.960513]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:04.987990]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:05.215690]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:05.244213]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:05.262901]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:05.282661]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:05.425085]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:05.913727]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:05.931304]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:06.273352]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:06.291021]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:07.968909]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:07.985394]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.004072]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.063878]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.090965]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.116531]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.135150]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.153937]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.172722]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.195619]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.213200]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.231354]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.251822]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.269186]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.290108]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.311548]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.331940]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.350681]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.370088]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.388774]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.411985]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.430349]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:08.448750]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:11.436531]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:11.460855]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:36.771502]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.231095]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.264286]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.290936]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.410789]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.430516]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.452643]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.474202]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.498248]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.518985]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.542985]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.563386]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.584815]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.611188]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.633150]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.656626]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.677558]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.698525]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.718940]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.741128]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.764021]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.784553]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.806223]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.828540]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.852202]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.875819]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.898151]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.921013]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.943833]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.965561]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:38.986738]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
+
+[2026-12-30T19:13:39.011644]
+Traceback (most recent call last):
+  File "C:\Users\roman\Desktop\AlphaTrader\main.py", line 675, in paintEvent
+    p.drawText(QtCore.QRectF(x - 30, bottom + 2, 60, 16),
+                                     ^^^^^^
+NameError: name 'bottom' is not defined
